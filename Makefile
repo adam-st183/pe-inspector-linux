@@ -12,6 +12,7 @@ $(NAME):
 clean:
 	rm -f $(NAME)
 
+
 install:
 	@if [ "$$(id -u)" -ne 0 ]; then \
 		echo "Run with sudo or as root!"; \
@@ -21,3 +22,13 @@ install:
 	cp $(NAME) /usr/local/bin/
 
 	@echo PE Inspector has been installed!
+
+uninstall:
+	@if [ "$$(id -u)" -ne 0 ]; then \
+		echo "Run with sudo or as root!"; \
+		exit 1; \
+	fi 
+
+	rm -f /usr/local/bin/$(NAME)
+
+	@echo PE Inspector has been removed!
